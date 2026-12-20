@@ -24,7 +24,7 @@ spec:
     image:
       repository: clastix/kamaji
       pullPolicy: Always
-      tag: 26.10.2-edge
+      tag: 26.12.3-edge
     kamaji-etcd:
       deploy: true
       fullnameOverride: kamaji-etcd
