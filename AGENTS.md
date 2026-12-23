@@ -210,6 +210,15 @@ State (2026-10-02): CAPI core + kubeadm bootstrap v1.12.11, CAPMOX v0.9.1 (templ
 - Generators (`build*` in devenv.nix) go through `build_into`: build first, abort on empty output, copy from `"$out"/.`. The old `cp -r $(nix-build …)/* dir` copied the whole root filesystem into the repo when nix-build failed (`<nixpkgs>` unset); `<nixpkgs>` is now the npins pin.
 - Known quirk: `nix/fluxcd.nix` fetch URL contains `flux-operator/flux-operator/releases` (duplicated path segment); `buildFlux` prefetches the hash from the correct URL — if `buildFlux` fails to fetch, fix the URL in `nix/fluxcd.nix`.
 
+## Crossplane
+
+Crossplane 2 with provider-vault v4 (SafeStart) and provider-minio. The chart's default `*` activation is off: only the kinds in `gitops/apps/crossplane/providers/activation.yaml` get a CRD (provider-vault ships ~250, 7 are used; the unused ones cost ~300 MB per API server).
+
+- **Using a new provider kind: add it to `activation.yaml` first**, otherwise its CRD doesn't exist. This includes kinds used only by Sveltos templates (`clusterprofiles/`).
+- Activation is one-way. To drop a kind: remove it from the list, check that no object of that kind exists, then delete its `mrd` and its `crd` (the MRD comes back `Inactive`).
+- Before a provider major, pause its resources with `kubectl annotate ... crossplane.io/paused=true --field-manager=crossplane-upgrade`: Flux strips annotations set by the default kubectl field manager. Unpause one by one and check that `crossplane.io/external-name` and the `cert-manager-approle*` secrets don't change.
+- After CRDs change, kube-state-metrics can hang while still Ready (targets down, `kubectl top nodes` empty): delete its pod.
+
 ## Backups
 
 `gitops/apps/pvc-backups`: daily Velero Schedules (12:00 UTC, kopia file-level, kept 160h) of `vault`, `kamaji-system` (kamaji-etcd, i.e. the child clusters' control-plane data) and `powerdns`, to bucket `velero-mgmt` on minio-mgmt (100Gi).
