@@ -75,10 +75,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v0.62.1",
-      "revision": "fc1336d26c3d6389040090a0868fbba61ef15657",
-      "url": "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/tarball/refs/tags/v0.62.1",
-      "hash": "sha256-T5HOYmfoBcYGSP6l0X/lrWfOHmh26Eq8nDugBejMLaA="
+      "version": "v0.65.0",
+      "revision": "7ab3c8481eebfea9551afd1b7067ad281eeff998",
+      "url": "https://api.github.com/repos/controlplaneio-fluxcd/flux-operator/tarball/refs/tags/v0.65.0",
+      "hash": "sha256-2k03EOJFLM4fGdoUnF9guxorV4xRTixDDAeK909wqQs="
     },
     "grafana-operator": {
       "type": "GitRelease",
