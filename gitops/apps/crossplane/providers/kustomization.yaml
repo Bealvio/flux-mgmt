@@ -1,3 +1,4 @@
 namespace: crossplane-system
 resources:
   - providers.yaml
+  - activation.yaml

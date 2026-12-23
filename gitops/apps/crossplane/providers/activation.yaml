@@ -1,0 +1,17 @@
+# Provider kinds that get a CRD. Everything else in the provider packages stays
+# an Inactive ManagedResourceDefinition. Using a new kind: add it here first.
+# Activation is one-way: removing a line does not remove the CRD.
+apiVersion: apiextensions.crossplane.io/v1alpha1
+kind: ManagedResourceActivationPolicy
+metadata:
+  name: in-use
+spec:
+  activate:
+    - "*.minio.crossplane.io"
+    - authbackendroles.approle.vault.upbound.io
+    - authbackendrolesecretids.approle.vault.upbound.io
+    - backends.auth.vault.upbound.io
+    - authbackendconfigs.kubernetes.vault.upbound.io
+    - authbackendroles.kubernetes.vault.upbound.io
+    - secretbackendroles.pki.vault.upbound.io
+    - policies.vault.vault.upbound.io
