@@ -210,6 +210,13 @@ State (2026-10-02): CAPI core + kubeadm bootstrap v1.12.11, CAPMOX v0.9.1 (templ
 - Generators (`build*` in devenv.nix) go through `build_into`: build first, abort on empty output, copy from `"$out"/.`. The old `cp -r $(nix-build …)/* dir` copied the whole root filesystem into the repo when nix-build failed (`<nixpkgs>` unset); `<nixpkgs>` is now the npins pin.
 - Known quirk: `nix/fluxcd.nix` fetch URL contains `flux-operator/flux-operator/releases` (duplicated path segment); `buildFlux` prefetches the hash from the correct URL — if `buildFlux` fails to fetch, fix the URL in `nix/fluxcd.nix`.
 
+## Backups
+
+`gitops/apps/pvc-backups`: daily Velero Schedules (12:00 UTC, kopia file-level, kept 160h) of `vault`, `kamaji-system` (kamaji-etcd, i.e. the child clusters' control-plane data) and `powerdns`, to bucket `velero-mgmt` on minio-mgmt (100Gi).
+
+- `minio-clusters` is deliberately not backed up: it holds bealv's own Velero backups and Mimir blocks, and copying it (~70Gi) filled minio-mgmt, so every mgmt backup failed from 2026-10-10 to 2026-12-23. bealv's backups therefore exist only on minio-clusters.
+- A full bucket also blocks Velero's own expiry (deleting needs to write): backups stay `Deleting` and maintenance jobs fail with `XMinioStorageFull`. Check with `kubectl -n velero get backups.velero.io`.
+
 ## Keep this file current
 
 If you change anything described above, or learn something a future agent would otherwise have to rediscover, update this AGENTS.md in the same change. Also keep the sibling doc in Bealvio/bealv consistent when cross-repo behaviour changes.
