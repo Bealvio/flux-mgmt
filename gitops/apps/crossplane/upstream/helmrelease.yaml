@@ -8,13 +8,17 @@ spec:
   chart:
     spec:
       chart: crossplane
-      version: 1.20.0
+      version: 2.4.4
       sourceRef:
         kind: HelmRepository
         name: crossplane
         namespace: crossplane-system
   values:
     replicas: 1
+    # No default "*" activation policy: only the kinds listed in
+    # providers/activation.yaml get a CRD (~300 MB per API server saved).
+    provider:
+      defaultActivations: []
     deploymentStrategy: RollingUpdate
     image:
       repository: xpkg.upbound.io/crossplane/crossplane
