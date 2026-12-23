@@ -6,7 +6,7 @@ spec:
   interval: 1h
   url: https://github.com/clastix/kamaji.git
   ref:
-    tag: 26.10.2-edge
+    tag: 26.12.3-edge
   ignore: |
     # exclude all
     /*
