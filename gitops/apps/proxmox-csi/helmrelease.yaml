@@ -16,3 +16,23 @@ spec:
   values:
     existingConfigSecret: proxmox-csi-secrets
     existingConfigSecretKey: config.yaml
+    controller:
+      # Leader Leases renewed every 10s instead of 5s (etcd writes). The lists
+      # replace the chart's, so keep its --default-fstype.
+      attacher:
+        args:
+          - --default-fstype=ext4
+          - --leader-election-lease-duration=60s
+          - --leader-election-renew-deadline=50s
+          - --leader-election-retry-period=10s
+      provisioner:
+        args:
+          - --default-fstype=ext4
+          - --leader-election-lease-duration=60s
+          - --leader-election-renew-deadline=50s
+          - --leader-election-retry-period=10s
+      resizer:
+        args:
+          - --leader-election-lease-duration=60s
+          - --leader-election-renew-deadline=50s
+          - --leader-election-retry-period=10s

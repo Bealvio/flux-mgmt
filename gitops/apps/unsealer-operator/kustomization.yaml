@@ -1,3 +1,25 @@
 resources:
   - https://github.com/didactiklabs/vault-unseal-controller/releases/download/v0.1.3/bundle.yaml
   - unseal.yaml
+patches:
+  # One copy only: no leader lock (a Lease write every 2s), and the old copy is
+  # stopped before the new one starts. Don't scale it past 1.
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: vault-unseal-controller-controller-manager
+        namespace: vault-unseal-controller-system
+      spec:
+        strategy:
+          type: RollingUpdate
+          rollingUpdate:
+            maxSurge: 0
+            maxUnavailable: 1
+        template:
+          spec:
+            containers:
+              - name: manager
+                args:
+                  - --metrics-bind-address=:8443
+                  - --health-probe-bind-address=:8081

@@ -22,6 +22,21 @@ spec:
     - notification-controller
   kustomize:
     patches:
+      # Renew the leader Lease every 10s instead of 5s: each renewal is an etcd
+      # write flushed to disk (idea from RPCU/argus).
+      - target:
+          kind: Deployment
+          name: "(source|kustomize|helm|notification)-controller"
+        patch: |
+          - op: add
+            path: /spec/template/spec/containers/0/args/-
+            value: --leader-election-lease-duration=60s
+          - op: add
+            path: /spec/template/spec/containers/0/args/-
+            value: --leader-election-renew-deadline=50s
+          - op: add
+            path: /spec/template/spec/containers/0/args/-
+            value: --leader-election-retry-period=10s
       - target:
           kind: Deployment
           name: "(kustomize-controller|helm-controller)"
