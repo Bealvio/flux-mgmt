@@ -2,3 +2,18 @@ namespace: external-snapshotter
 resources:
   - upstream
   - namespace.yaml
+patches:
+  # Leader Lease renewed every 10s instead of 5s (etcd writes).
+  - target:
+      kind: Deployment
+      name: snapshot-controller
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --leader-election-lease-duration=60s
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --leader-election-renew-deadline=50s
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --leader-election-retry-period=10s
