@@ -126,6 +126,7 @@ Other details:
 
 - Commits and PR titles look like `chore(deps): update <dep> to <version>`. Updates must be at least 2 days old (except `zot.bealv.io/*` and Renovate itself). No automerge.
 - PowerDNS workloads (`gitops/apps/powerdns/**`) are deliberately not updated.
+- devenv in the workflow comes from `nixos-26.11`, not `nixpkgs-unstable`: unstable's devenv stopped building on 2026-12-25 (libgit2 2.0) and every run failed before Renovate started.
 - No CI checks run on PRs; review is manual.
 
 ## Reviewing / merging dependency PRs

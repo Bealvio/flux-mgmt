@@ -48,7 +48,8 @@ jobs:
         with:
           name: devenv
       - name: Install devenv
-        run: nix profile add nixpkgs#devenv
+        # Stable channel: nixpkgs-unstable's devenv broke with libgit2 2.0 (2026-12-25).
+        run: nix profile add nixpkgs/nixos-26.11#devenv
       - uses: actions/setup-node@v4
         with:
           node-version: 24
