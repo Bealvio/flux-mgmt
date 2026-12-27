@@ -126,6 +126,7 @@ Other details:
 
 - Commits and PR titles look like `chore(deps): update <dep> to <version>`. Updates must be at least 2 days old (except `zot.bealv.io/*` and Renovate itself). No automerge.
 - PowerDNS workloads (`gitops/apps/powerdns/**`) are deliberately not updated.
+- **Docker Hub 403 past page 10:** anonymous tag listing stops there, Renovate falls back to a list without dates, and `minimumReleaseAge` keeps undated releases pending forever. `RENOVATE_DOCKER_MAX_PAGES: "10"` in the workflow avoids it. GHCR never provides dates, so GHCR images still stay pending until forced.
 - devenv in the workflow comes from `nixos-26.11`, not `nixpkgs-unstable`: unstable's devenv stopped building on 2026-12-25 (libgit2 2.0) and every run failed before Renovate started.
 - No CI checks run on PRs; review is manual.
 
