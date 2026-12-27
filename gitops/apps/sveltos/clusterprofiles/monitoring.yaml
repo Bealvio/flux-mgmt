@@ -115,5 +115,4 @@ data:
             kind: Grafana
             metadata:
               name: grafana
-              namespace: monitoring
         {{- end }}
