@@ -39,8 +39,8 @@ spec:
     dryRun:
       measure: false
       apply: false
-      # In-place resize needs Kubernetes >= 1.35 (clusters run 1.34): keep it
-      # dry-run, new values only land when a pod is recreated.
+      # Dry-run: new values only land when a pod is recreated. In-place resize
+      # is possible since the clusters run >= 1.35, but has not been tried.
       resize: true
     ballastConfig:
       # Set by the enrollment policy to <namespace>--<workload>: unique per

@@ -6,10 +6,7 @@
 # (`kubectl get workloadprofiles`), then switch the mode below to `apply` so
 # pods get sized at their next restart once their profile is ready (24h).
 #
-# Needs the MutatingAdmissionPolicy API: beta in 1.34 and off by default, it is
-# turned on for every cluster of the kamaji-proxmox ClusterClass
-# (gitops/apps/cluster-api/setup/clustertemplates.yaml). Move to
-# admissionregistration.k8s.io/v1 once clusters are >= 1.36.
+# Needs Kubernetes >= 1.36 (MutatingAdmissionPolicy v1).
 #
 # Skipped:
 # - namespaces in the binding below (control plane, Flux/Sveltos, storage,
@@ -20,7 +17,7 @@
 #   readiness, bare pods have no stable identity);
 # - CloudNativePG instances (the operator owns their resources);
 # - pods that already carry a mode label (explicit opt-in/out wins).
-apiVersion: admissionregistration.k8s.io/v1beta1
+apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicy
 metadata:
   name: ballast-enroll
@@ -76,7 +73,7 @@ spec:
             }
           }
 ---
-apiVersion: admissionregistration.k8s.io/v1beta1
+apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicyBinding
 metadata:
   name: ballast-enroll

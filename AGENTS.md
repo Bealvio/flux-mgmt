@@ -154,7 +154,7 @@ Adopted from RPCU/argus. `gitops/apps/ballast` (operator HelmRelease, webhook po
 
 - Mode is `measure` (collect only). Flip it to `apply` in `enrollment-policy.yaml` once `kubectl get workloadprofiles` looks sane; pods are then sized at their next restart. In-place resize stays dry-run until clusters are ≥ 1.35.
 - Metrics come from metrics.k8s.io (prometheus-adapter of the `monitoring` profile), so monitoring must be on for that cluster.
-- `MutatingAdmissionPolicy` is beta/off in 1.34: `--feature-gates=MutatingAdmissionPolicy=true` + `--runtime-config=admissionregistration.k8s.io/v1beta1=true` are set in the `KamajiControlPlaneTemplate`. Only valid while every cluster of the class is ≥ 1.34; drop them and move the policy to `admissionregistration.k8s.io/v1` at ≥ 1.36.
+- The enrollment policy uses `MutatingAdmissionPolicy` `v1` (clusters ≥ 1.36). `--feature-gates=MutatingAdmissionPolicy=true` and `--runtime-config=admissionregistration.k8s.io/v1beta1=true` in the `KamajiControlPlaneTemplate` are leftovers from 1.34: drop them with the next change that restarts the control plane.
 - Kill switch: `kubectl -n ballast-system create configmap ballast-kill-switch`.
 
 ## Metrics: Mimir
