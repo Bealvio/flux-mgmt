@@ -41,6 +41,18 @@ patches:
     target:
       kind: Alertmanager
       name: main
+  - path: apiserver-servicemonitor-patch.yaml
+    target:
+      kind: ServiceMonitor
+      name: kube-apiserver
+  - path: apiserver-rules-patch.yaml
+    target:
+      kind: PrometheusRule
+      name: kubernetes-monitoring-rules
+  - path: prometheus-adapter-patch.yaml
+    target:
+      kind: Deployment
+      name: prometheus-adapter
   - path: blackbox-exporter-cm-patch.yaml
     target:
       kind: ConfigMap

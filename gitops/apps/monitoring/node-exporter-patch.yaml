@@ -10,6 +10,11 @@ spec:
   template:
     spec:
       containers:
+        # Upstream reserves 180Mi; it peaks at ~30Mi (7 days).
+        - name: node-exporter
+          resources:
+            requests:
+              memory: 50Mi
         - name: kube-rbac-proxy
           resources:
             limits:

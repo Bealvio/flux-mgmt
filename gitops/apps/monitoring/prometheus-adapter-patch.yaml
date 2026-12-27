@@ -1,0 +1,4 @@
+# Upstream reserves 180Mi; it peaks at ~85Mi (7 days).
+- op: replace
+  path: /spec/template/spec/containers/0/resources/requests/memory
+  value: 100Mi

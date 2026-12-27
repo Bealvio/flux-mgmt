@@ -106,3 +106,14 @@ data:
                 name: main
               replicas: 1
               externalUrl: https://alertmanager.{{ .Cluster.metadata.name }}.lan
+        {{- if eq .Cluster.metadata.name "bealv" }}
+        # bealv's Ingress serves its own Grafana (grafana-general, with Zitadel
+        # login, in Bealvio/bealv). This one had no users and took ~400Mi.
+        - patch: |-
+            $patch: delete
+            apiVersion: grafana.integreatly.org/v1beta1
+            kind: Grafana
+            metadata:
+              name: grafana
+              namespace: monitoring
+        {{- end }}

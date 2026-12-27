@@ -1,0 +1,9 @@
+# These rules read up to 3 days of API server histograms and took 3s of every
+# 30s, most of Prometheus' CPU. Their shortest window is 5m, so every 2m is
+# enough. The test fails the build if upstream reorders the groups.
+- op: test
+  path: /spec/groups/10/name
+  value: kube-apiserver-burnrate.rules
+- op: add
+  path: /spec/groups/10/interval
+  value: 2m
