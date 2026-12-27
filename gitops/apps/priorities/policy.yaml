@@ -1,0 +1,45 @@
+# Gives pods their PriorityClass when they are created, by namespace. Running
+# pods get it at their next restart. A policy, not a field in each manifest: the
+# Kamaji control plane template has no such field, and most of these are upstream
+# charts.
+#
+# A pod that names a class itself keeps it. `priority` is set along with the
+# class because the API server has already computed it (0) at this point and
+# rejects a mismatch: keep the number equal to priorityclass.yaml.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: bealv-platform-priority
+spec:
+  failurePolicy: Ignore
+  reinvocationPolicy: Never
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  matchConditions:
+    - name: platform-namespace
+      expression: >-
+        request.namespace in [
+          "capi-system", "kamaji-system", "capmox-system",
+          "vault", "vault-unseal-controller-system", "external-secrets",
+          "powerdns", "ingress-contour", "cert-manager",
+          "flux-system", "projectsveltos"
+        ]
+    - name: no-class-yet
+      expression: >-
+        !has(object.spec.priorityClassName) || object.spec.priorityClassName == ""
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >-
+          Object{spec: Object.spec{priorityClassName: "bealv-platform", priority: 1000000}}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: bealv-platform-priority
+spec:
+  policyName: bealv-platform-priority

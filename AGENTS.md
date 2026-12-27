@@ -168,6 +168,10 @@ Adapted from RPCU/argus. `gitops/apps/mimir` (Kustomizations `mimir-bucket` then
 - Multi-cluster dashboards: kube-prometheus' own `Kubernetes / …` dashboards already have `cluster`. The others are built by `devenv shell -- buildDashboards` (`nix/grafana-dashboards.nix` → `gitops/apps/monitoring/grafana-dashboards/generated`). `nix/dashboards/multicluster.py` adds the `datasource`/`cluster` variables and injects `cluster=~"$cluster"` into every query with `promtool promql label-matchers set`, and fails the build if a query can't be rewritten. Sources are pinned (grafana.com revision or git commit + sha256). To add a dashboard, add it to `external` there and rebuild; don't add `grafanaCom`/`url` GrafanaDashboards directly, they would not have the cluster picker. kube-prometheus dashboards without a visible `cluster` are rebuilt as `<configmap>-mc` and repointed by patches in `gitops/apps/monitoring/kustomization.yaml` (the upstream/ bundle is left as is: regenerating it currently drifts a lot).
 - Storage must be S3, not filesystem: with separate ingester, compactor and store-gateway pods, the compactor never sees the blocks, so retention never applies.
 
+## Priorities (mgmt)
+
+`gitops/apps/priorities`: a MutatingAdmissionPolicy gives new pods in the platform namespaces (child control planes, Kamaji, CAPI, Vault, ESO, PowerDNS, Contour, cert-manager, Flux, Sveltos) the PriorityClass `bealv-platform`, unless they name one. kazuma runs near its memory limit, and a pod above its requests is evicted by priority first: monitoring goes before bealv's API. Pods that were already running get it at their next restart.
+
 ## Descheduler
 
 `gitops/apps/descheduler` (kubernetes-sigs descheduler chart, Deployment mode, every 30m) runs on mgmt (Flux Kustomization `descheduler`) and on children labelled `descheduler: "true"` (Sveltos `descheduler` profile). It is there to rebalance after a node reboot/drain and to fix broken affinity/taint/spread placement. The policy is deliberately conservative:
