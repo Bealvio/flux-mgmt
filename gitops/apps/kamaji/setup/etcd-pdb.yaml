@@ -1,0 +1,12 @@
+# The chart has no PodDisruptionBudget: draining a node that holds two of the
+# three members would take the tenant control planes' datastore (bealv) down.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: kamaji-etcd
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kamaji-etcd
+      app.kubernetes.io/instance: kamaji

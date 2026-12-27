@@ -22,3 +22,13 @@ spec:
           for: 5m
           labels:
             severity: warning
+        # The two alerts above only see backups that ran: this one also catches a
+        # schedule that stopped. Schedules are daily.
+        - alert: VeleroBackupMissing
+          annotations:
+            message: Velero schedule {{ $labels.schedule }} has had no successful backup for {{ $value | humanizeDuration }}.
+          expr: |-
+            time() - max by (schedule) (velero_backup_last_successful_timestamp{schedule!=""}) > 36 * 3600
+          for: 15m
+          labels:
+            severity: warning

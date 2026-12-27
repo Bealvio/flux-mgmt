@@ -3,4 +3,5 @@ resources:
   - rbacs-proxmox.yaml
   - gitrepo.yaml
   - helmrelease.yaml
+  - etcd-pdb.yaml
   - namespace.yaml
