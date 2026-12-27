@@ -221,6 +221,10 @@ Crossplane 2 with provider-vault v4 (SafeStart) and provider-minio. The chart's 
 - Before a provider major, pause its resources with `kubectl annotate ... crossplane.io/paused=true --field-manager=crossplane-upgrade`: Flux strips annotations set by the default kubectl field manager. Unpause one by one and check that `crossplane.io/external-name` and the `cert-manager-approle*` secrets don't change.
 - After CRDs change, kube-state-metrics can hang while still Ready (targets down, `kubectl top nodes` empty): delete its pod.
 
+## Vault
+
+The chart version and the Vault version are separate: `server.image.tag` in `gitops/apps/vault/helmrelease.yaml` pins Vault (1.19.0). The StatefulSet is `OnDelete`, so a new tag only applies when `vault-0` is deleted or its node drained. To move to 2.x: read the upgrade guides, check that a recent `velero-mgmt` backup of `vault` is `Completed`, change the tag, delete `vault-0`, and check it is unsealed and `vault status` is healthy. File storage has no downgrade path other than the backup.
+
 ## Backups
 
 `gitops/apps/pvc-backups`: daily Velero Schedules (12:00 UTC, kopia file-level, kept 160h) of `vault`, `kamaji-system` (kamaji-etcd, i.e. the child clusters' control-plane data) and `powerdns`, to bucket `velero-mgmt` on minio-mgmt (100Gi).
