@@ -226,7 +226,7 @@ Crossplane 2 with provider-vault v4 (SafeStart) and provider-minio. The chart's 
 - **Using a new provider kind: add it to `activation.yaml` first**, otherwise its CRD doesn't exist. This includes kinds used only by Sveltos templates (`clusterprofiles/`).
 - Activation is one-way. To drop a kind: remove it from the list, check that no object of that kind exists, then delete its `mrd` and its `crd` (the MRD comes back `Inactive`).
 - Before a provider major, pause its resources with `kubectl annotate ... crossplane.io/paused=true --field-manager=crossplane-upgrade`: Flux strips annotations set by the default kubectl field manager. Unpause one by one and check that `crossplane.io/external-name` and the `cert-manager-approle*` secrets don't change.
-- After CRDs change, kube-state-metrics can hang while still Ready (targets down, `kubectl top nodes` empty): delete its pod.
+- After CRDs change, kube-state-metrics can hang while still Ready (targets down, `kubectl top nodes` empty): delete its pod. The same helps when an API server restart pushes it to its memory limit and it saturates the node's system disk (pods stuck in `ContainerCreating`); its limit is 400Mi for that reason.
 
 ## Vault
 
