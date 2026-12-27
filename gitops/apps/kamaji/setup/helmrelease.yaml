@@ -8,6 +8,9 @@ spec:
     spec:
       chart: charts/kamaji
       version: "*"
+      # The chart is always 0.0.0+latest: with the default ChartVersion strategy
+      # Flux keeps the old chart (RBAC included) and only the image tag moves.
+      reconcileStrategy: Revision
       sourceRef:
         kind: GitRepository
         name: kamaji
