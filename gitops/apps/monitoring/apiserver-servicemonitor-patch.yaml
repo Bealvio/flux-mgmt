@@ -1,0 +1,16 @@
+# Histogram buckets that no alert, rule or dashboard reads: ~20% of the API
+# server's series, which is half of what Prometheus holds.
+- op: add
+  path: /spec/endpoints/0/metricRelabelings/-
+  value:
+    action: drop
+    regex: (apiserver_request_body_size_bytes|apiserver_response_sizes|apiserver_watch_cache_read_wait_seconds|apiserver_watch_events_sizes)_bucket
+    sourceLabels:
+      - __name__
+# /metrics/slis: upstream scrapes it every 5s.
+- op: test
+  path: /spec/endpoints/1/path
+  value: /metrics/slis
+- op: replace
+  path: /spec/endpoints/1/interval
+  value: 30s
