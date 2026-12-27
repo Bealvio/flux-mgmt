@@ -12,3 +12,9 @@
     - name: custom-metrics
       configMap:
         name: kube-state-metrics-custom-config
+# Upstream's 250Mi is barely above normal use (~220Mi). When the API server
+# restarts, everything is listed again: at the limit it re-read its own binary
+# from disk at ~270 MB/s and no pod could start on the node (2026-12-27).
+- op: replace
+  path: /spec/template/spec/containers/0/resources/limits/memory
+  value: 400Mi
