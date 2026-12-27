@@ -180,12 +180,14 @@
       ],
     },
     {
-      description: "konnectivity agent and server must stay on the same version",
+      // Upstream: use the minor that matches Kubernetes. Raise with the clusters.
+      description: "konnectivity agent and server: same version, same minor as Kubernetes (bealv: 1.36)",
       matchDepNames: [
         "registry.k8s.io/kas-network-proxy/proxy-agent",
         "registry.k8s.io/kas-network-proxy/proxy-server",
       ],
       groupName: "konnectivity",
+      allowedVersions: "<0.37",
     },
     {
       description: "PowerDNS workloads are pinned on purpose",
