@@ -107,10 +107,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "26.12.4-edge",
-      "revision": "d0c56578b9d77f9dd3071a24f685d554dba5a6ba",
-      "url": "https://api.github.com/repos/clastix/kamaji/tarball/refs/tags/26.12.4-edge",
-      "hash": "sha256-35ZZa/RWuwO62bS31fZ8jSVetzQmFXg3FXWSqhCVekI="
+      "version": "26.12.5-edge",
+      "revision": "6581113e483516ca3b159c928eec472f08ddcdb1",
+      "url": "https://api.github.com/repos/clastix/kamaji/tarball/refs/tags/26.12.5-edge",
+      "hash": "sha256-GblBHdORdrazaXXoq3nQ9ire1hTisL1MvHttWc5Z1So="
     },
     "kube-prometheus": {
       "type": "Git",
