@@ -124,7 +124,7 @@ What is covered:
 
 Other details:
 
-- Commits and PR titles look like `chore(deps): update <dep> to <version>`. Updates must be at least 2 days old (except `zot.bealv.io/*` and Renovate itself). No automerge.
+- Commits and PR titles look like `chore(deps): update <dep> to <version>`. Updates must be at least 2 days old (except `zot.bealv.io/*` and Renovate itself). No automerge except for the **safe apps** (last `packageRules` in `renovate.json5`): velero-ui (patch and minor), sveltos-dashboard and mimir-distributed (patches only) automerge on Renovate's next run (rebase, `ignoreTests` since there is no CI). Only leaf apps that nothing on mgmt or the children depends on belong there.
 - PowerDNS workloads (`gitops/apps/powerdns/**`) are deliberately not updated.
 - **Docker Hub 403 past page 10:** anonymous tag listing stops there, Renovate falls back to a list without dates, and `minimumReleaseAge` keeps undated releases pending forever. `RENOVATE_DOCKER_MAX_PAGES: "10"` in the workflow avoids it. GHCR never provides dates: `minimumReleaseAgeBehaviour: "timestamp-optional"` proposes those updates without the 2-day wait.
 - devenv in the workflow comes from `nixos-26.11`, not `nixpkgs-unstable`: unstable's devenv stopped building on 2026-12-25 (libgit2 2.0) and every run failed before Renovate started.
